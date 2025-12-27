@@ -1,31 +1,20 @@
-import { StyleSheet } from 'react-native';
+import { CommitmentList } from '@/src/features/home/components/CommitmentList';
+import { TotalBalance } from '@/src/features/home/components/TotalBalance';
+import React from 'react';
+import { SafeAreaView, View } from 'react-native';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function TabOneScreen() {
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <SafeAreaView className="flex-1 bg-slate-950">
+      {/* FIXED BALANCE */}
+      <View className="px-6 pt-2 pb-2">
+        <TotalBalance />
+      </View>
+
+      {/* SCROLLABLE LIST */}
+      <View className="flex-1 px-6">
+        <CommitmentList />
+      </View>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
